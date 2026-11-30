@@ -851,3 +851,11 @@ p { text-wrap: pretty; }
 @media (max-width: 540px) {
   .diff-steps { grid-template-columns: 1fr 1fr; }
 }
+
+
+/* ---------- mobile fix: stack lens rows, stop sideways scroll ---------- */
+@media (max-width: 800px) {
+  .lens { grid-template-columns: 1fr; gap: 24px; }
+  .lens > *, .lens-body, .lens-viz, .curve { min-width: 0; max-width: 100%; }
+  .lens-viz svg, .curve svg { width: 100%; height: auto; }
+}
