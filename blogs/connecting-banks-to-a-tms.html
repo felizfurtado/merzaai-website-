@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F6F4E8">
+<title>Connecting Banks to a TMS: What to Decide Before You Start | Merzaai</title>
+<meta name="description" content="Connecting banks to a TMS is not just a technical integration. Learn the five decisions Treasury should make first: outcome, scope, SWIFT vs API vs host-to-host, operating model and future design.">
+<link rel="canonical" href="https://www.merzaai.com/blogs/connecting-banks-to-a-tms">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Connecting Banks to a TMS: What You Need to Decide Before You Start">
+<meta property="og:description" content="Bank connectivity is a sequence of business, operating and technology decisions, not a set of technical integrations.">
+<meta property="og:url" content="https://www.merzaai.com/blogs/connecting-banks-to-a-tms">
+<meta property="og:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/styles/insights.css">
+<link rel="stylesheet" href="/styles/nav-dropdown.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Connecting Banks to a TMS: What You Need to Decide Before You Start",
+  "description": "Connecting banks to a TMS is a sequence of business, operating and technology decisions. Five decisions Treasury should make before the first bank is connected.",
+  "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85",
+  "author": { "@type": "Person", "name": "Mabbast Merzaai", "url": "https://www.linkedin.com/in/mabbastmerzaai" },
+  "publisher": { "@type": "Organization", "name": "Merzaai", "url": "https://www.merzaai.com" },
+  "mainEntityOfPage": "https://www.merzaai.com/blogs/connecting-banks-to-a-tms"
+}
+</script>
+
+<style>
+/* Page-specific styles for standalone blog posts.
+   Brand: cream #F6F4E8, ink #263F4A, teal #365B6D, muted #647780, gold #B68C5A, panel #D8E2E5 */
+
+.post { --ink:#263F4A; --teal:#365B6D; --muted:#647780; --gold:#B68C5A; --panel:#D8E2E5; --cream:#F6F4E8; }
+
+.post .article-detail { display:block; }
+
+.post-hero { padding: 150px 0 40px; }
+.post-hero .back-link { display:inline-block; margin-bottom:28px; color:var(--muted); text-decoration:none; font-size:15px; }
+.post-hero .back-link:hover { color:var(--teal); }
+.post-category { color:var(--gold); font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:18px; }
+.post-hero h1 {
+  font-family:"Manrope",sans-serif; font-weight:800; color:var(--ink);
+  font-size:clamp(34px,5.2vw,64px); line-height:1.05; letter-spacing:-.03em; max-width:980px; margin:0 0 22px;
+}
+.post-subtitle { font-size:clamp(17px,1.8vw,21px); line-height:1.55; color:var(--muted); max-width:760px; margin:0 0 30px; }
+.post-meta { display:flex; flex-wrap:wrap; gap:10px 26px; font-size:14px; color:var(--muted); }
+.post-meta span { display:inline-flex; align-items:center; gap:8px; }
+.post-meta i { color:var(--teal); }
+
+.post-image { width:100%; aspect-ratio:21/9; object-fit:cover; border-radius:22px; display:block; background:var(--panel); }
+
+.post-layout { display:grid; grid-template-columns: 240px minmax(0,720px); gap:70px; justify-content:center; padding:70px 0 40px; }
+
+.post-toc { position:sticky; top:110px; align-self:start; }
+.post-toc p { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 16px; }
+.post-toc ol { list-style:none; margin:0; padding:0; border-left:1px solid rgba(38,63,74,.15); }
+.post-toc a { display:block; padding:8px 0 8px 18px; margin-left:-1px; border-left:2px solid transparent; color:var(--muted); text-decoration:none; font-size:14px; line-height:1.4; transition:color .2s, border-color .2s; }
+.post-toc a:hover, .post-toc a.active { color:var(--ink); border-left-color:var(--gold); }
+
+.post-body { color:var(--ink); font-size:18px; line-height:1.75; }
+.post-body > p { margin:0 0 22px; }
+.post-body .lead { font-size:21px; line-height:1.6; color:var(--ink); font-weight:500; }
+.post-body h2 {
+  font-family:"Manrope",sans-serif; font-weight:800; font-size:clamp(25px,2.6vw,32px);
+  line-height:1.2; letter-spacing:-.02em; margin:60px 0 18px; scroll-margin-top:110px;
+}
+.post-body h2 .num { display:block; font-size:13px; letter-spacing:.14em; color:var(--gold); margin-bottom:10px; }
+.post-body ul { margin:0 0 24px; padding:0; list-style:none; }
+.post-body ul li { position:relative; padding-left:28px; margin-bottom:12px; }
+.post-body ul li::before { content:""; position:absolute; left:4px; top:.72em; width:8px; height:8px; border-radius:50%; background:var(--gold); }
+.post-body strong { color:var(--ink); font-weight:700; }
+
+.post-quote {
+  margin:44px 0; padding:6px 0 6px 28px; border-left:3px solid var(--gold);
+  font-family:"Manrope",sans-serif; font-weight:700; font-size:clamp(21px,2.2vw,27px); line-height:1.35; color:var(--teal);
+}
+
+.option-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:28px 0 28px; }
+.option-card { background:#fff; border:1px solid rgba(38,63,74,.1); border-radius:16px; padding:22px 20px; }
+.option-card i { font-size:20px; color:var(--teal); margin-bottom:14px; display:block; }
+.option-card h3 { font-family:"Manrope",sans-serif; font-size:17px; font-weight:800; margin:0 0 8px; color:var(--ink); }
+.option-card p { font-size:15px; line-height:1.55; color:var(--muted); margin:0; }
+
+.question-box { background:var(--panel); border-radius:18px; padding:28px 30px; margin:28px 0 30px; }
+.question-box p.label { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); margin:0 0 14px; }
+.question-box ul { margin:0; }
+.question-box ul li { margin-bottom:10px; }
+.question-box ul li::before { background:var(--teal); }
+
+.takeaway { background:var(--ink); color:var(--cream); border-radius:22px; padding:40px 38px; margin:60px 0 10px; }
+.takeaway p.label { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 14px; }
+.takeaway p.big { font-family:"Manrope",sans-serif; font-weight:800; font-size:clamp(22px,2.6vw,30px); line-height:1.3; margin:0; color:#fff; }
+
+.post-cta { border:1px solid rgba(38,63,74,.14); border-radius:22px; padding:34px 36px; margin:40px 0 0; background:#fff; }
+.post-cta h3 { font-family:"Manrope",sans-serif; font-weight:800; font-size:24px; line-height:1.25; color:var(--ink); margin:0 0 10px; }
+.post-cta p { color:var(--muted); font-size:16px; line-height:1.6; margin:0 0 22px; }
+.post-cta .btns { display:flex; flex-wrap:wrap; gap:12px; }
+.post-cta a { display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:999px; font-weight:600; font-size:15px; text-decoration:none; }
+.post-cta .primary { background:var(--teal); color:#fff; }
+.post-cta .primary:hover { background:var(--ink); }
+.post-cta .secondary { border:1px solid rgba(38,63,74,.25); color:var(--ink); }
+.post-cta .secondary:hover { border-color:var(--teal); color:var(--teal); }
+
+.post-author { display:flex; align-items:center; gap:16px; margin-top:44px; padding-top:30px; border-top:1px solid rgba(38,63,74,.12); }
+.post-author img { width:56px; height:56px; border-radius:50%; object-fit:cover; background:var(--panel); }
+.post-author strong { display:block; font-family:"Manrope",sans-serif; color:var(--ink); }
+.post-author span { font-size:14px; color:var(--muted); }
+
+.post-related { padding:70px 0 90px; }
+.post-related h2 { font-family:"Manrope",sans-serif; font-weight:800; color:var(--ink); font-size:clamp(28px,3.4vw,42px); letter-spacing:-.02em; margin:0 0 34px; }
+
+@media (max-width: 980px) {
+  .post-layout { grid-template-columns:1fr; gap:0; padding-top:40px; }
+  .post-toc { display:none; }
+}
+@media (max-width: 700px) {
+  .post-hero { padding:120px 0 30px; }
+  .post-image { aspect-ratio:4/3; border-radius:16px; }
+  .post-body { font-size:17px; }
+  .post-body .lead { font-size:19px; }
+  .option-grid { grid-template-columns:1fr; }
+  .question-box, .takeaway, .post-cta { padding:26px 22px; }
+}
+</style>
+</head>
+
+<body class="post">
+
+<div class="progress" id="progress"></div>
+
+<header class="header" id="header">
+  <a href="/" class="logo" aria-label="Merzaai home">
+    <img src="/logo2.png" alt="Merzaai">
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <nav class="nav" id="mainNav">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/what-we-solve">What We Solve</a>
+
+    <div class="nav-drop">
+      <a href="/treasury-transformation" class="nav-drop-toggle" aria-haspopup="true">
+        Treasury Transformation <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i>
+      </a>
+      <div class="nav-drop-menu">
+        <a href="/transformation-clarity">
+          <span class="nav-drop-ico"><i class="fa-solid fa-compass" aria-hidden="true"></i></span>
+          <span>
+            <strong>Transformation Clarity</strong>
+            <small>When change is busy but stuck</small>
+          </span>
+        </a>
+        <a href="/the-psychology-of-transformation">
+          <span class="nav-drop-ico"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+          <span>
+            <strong>The Psychology of Transformation</strong>
+            <small>Why people resist change, and how to move them</small>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <a href="/the-merzaai-method">The Merzaai Method</a>
+    <a href="/insights">Insights</a>
+    <a href="/contact" class="nav-cta">Let's Talk ↗</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="post-hero">
+    <div class="container">
+      <a href="/insights" class="back-link">← Back to all insights</a>
+      <div class="post-category">Treasury · Bank Connectivity</div>
+      <h1>Connecting Banks to a TMS: What You Need to Decide Before You Start</h1>
+      <p class="post-subtitle">
+        Bank connectivity looks like a technical task. In practice, it is a sequence of
+        business, operating and technology decisions, and the order you make them in matters.
+      </p>
+      <div class="post-meta">
+        <span><i class="fa-regular fa-user"></i> Mabbast Merzaai</span>
+        <span><i class="fa-regular fa-clock"></i> 7 min read</span>
+        <span><i class="fa-regular fa-bookmark"></i> Merzaai Perspectives</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <img class="post-image"
+      src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85"
+      alt="Treasury dashboard showing financial data on a laptop screen">
+  </div>
+
+  <!-- BODY -->
+  <div class="container">
+    <div class="post-layout">
+
+      <aside class="post-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#outcome">1. Start with the outcome</a></li>
+          <li><a href="#scope">2. Define the scope</a></li>
+          <li><a href="#connectivity">3. Choose connectivity bank by bank</a></li>
+          <li><a href="#operating-model">4. Design the operating model</a></li>
+          <li><a href="#next-phase">5. Design for the next phase</a></li>
+          <li><a href="#takeaway">The takeaway</a></li>
+        </ol>
+      </aside>
+
+      <article class="post-body">
+
+        <p class="lead">
+          Connecting six banks to a Treasury Management System (TMS) can sound like six technical
+          integrations. It is actually a sequence of business, operating and technology decisions.
+        </p>
+
+        <p>
+          Most Treasurers and CFOs come to bank connectivity with a clear goal: get bank data into the
+          TMS so Treasury can see cash and act on it. The project plan usually follows the banks, one by one.
+          Formats are agreed, connections are tested and files start to flow.
+        </p>
+
+        <p>
+          Yet many organisations finish this work and still find that cash visibility is patchy,
+          reconciliation still relies on spreadsheets and nobody is quite sure who fixes a missing statement
+          at 7am. The connections work. The design around them was never decided.
+        </p>
+
+        <p>
+          The technical connection is only one part of a broader Treasury design. The connectivity method,
+          the accounts in scope, the data you need, who owns what, the controls and the future architecture
+          should all be decided around the outcome Treasury needs. Here are the five decisions to make
+          before the first bank is connected.
+        </p>
+
+        <h2 id="outcome"><span class="num">01</span>Start with the outcome</h2>
+
+        <p>
+          Before discussing formats or channels, be clear about what the connection is for. Different outcomes
+          need different data, timing and controls. Typical outcomes include:
+        </p>
+
+        <ul>
+          <li><strong>Cash positioning and visibility</strong>: a reliable daily view of balances across banks, entities and currencies.</li>
+          <li><strong>Automated bank statements and reconciliation</strong>: end-of-day and intraday statements flowing into matching rules.</li>
+          <li><strong>Payment initiation and status</strong>: sending payments from the TMS and receiving acknowledgements back.</li>
+          <li><strong>Future bank account management</strong>: mandates, signatories and KYC handled in a more structured way.</li>
+        </ul>
+
+        <p>
+          If the goal is visibility today and payments next year, that changes how you should set things up now.
+          Write the outcomes down and agree them with the CFO before the project starts.
+        </p>
+
+        <h2 id="scope"><span class="num">02</span>Define the scope</h2>
+
+        <p>
+          It is tempting to connect every account at every bank. That often adds cost and effort without
+          adding value. A short scoping exercise up front saves time later.
+        </p>
+
+        <div class="question-box">
+          <p class="label">Questions to answer first</p>
+          <ul>
+            <li>Which legal entities, banks and accounts are included?</li>
+            <li>Which currencies and geographies actually matter for the outcome?</li>
+            <li>Are inactive or redundant accounts being connected unnecessarily?</li>
+          </ul>
+        </div>
+
+        <p>
+          Bank connectivity is often a good moment to rationalise the account structure. Connecting an
+          account you should have closed just makes it harder to close later.
+        </p>
+
+        <h2 id="connectivity"><span class="num">03</span>Choose connectivity bank by bank</h2>
+
+        <p>
+          There is rarely one right channel for every bank. The choice should reflect each bank's capabilities,
+          your volumes and what you plan to do next.
+        </p>
+
+        <div class="option-grid">
+          <div class="option-card">
+            <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+            <h3>SWIFT</h3>
+            <p>Can provide scalable standardisation across many banks through one channel.</p>
+          </div>
+          <div class="option-card">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+            <h3>API</h3>
+            <p>Can provide richer or faster services, where the bank supports them.</p>
+          </div>
+          <div class="option-card">
+            <i class="fa-solid fa-server" aria-hidden="true"></i>
+            <h3>Host-to-host</h3>
+            <p>Can fit specific bank relationships and volume requirements.</p>
+          </div>
+        </div>
+
+        <p>
+          The decision should weigh <strong>resilience, security, cost, maintenance and future use</strong>,
+          not what is fashionable. An API sounds modern, but if a bank's API cannot yet support the outcome
+          you need, it may not be the right choice for that bank today.
+        </p>
+
+        <div class="post-quote">
+          The right channel is the one that serves the outcome, not the one that sounds most modern.
+        </div>
+
+        <h2 id="operating-model"><span class="num">04</span>Design the operating model</h2>
+
+        <p>
+          This is the decision most often skipped. Once the connections are live, someone has to run them.
+          If that is not designed, it defaults to whoever notices the problem first.
+        </p>
+
+        <div class="question-box">
+          <p class="label">Who owns what?</p>
+          <ul>
+            <li>Who monitors files and connections every day?</li>
+            <li>Who owns failures, changes and escalation to the bank?</li>
+            <li>Who checks that data is complete and on time?</li>
+            <li>What are the service levels and controls?</li>
+          </ul>
+        </div>
+
+        <p>
+          Treasury, IT, the TMS provider and the banks each play a part. Agreeing the roles before go-live
+          is far easier than sorting them out during the first missed payment file.
+        </p>
+
+        <h2 id="next-phase"><span class="num">05</span>Design for the next phase</h2>
+
+        <p>
+          Inbound statements are often only the first step. Later phases may add payments, acknowledgements,
+          bank account management and more real-time Treasury services.
+        </p>
+
+        <p>
+          A design that solves today's need quickly can block tomorrow's. Before choosing channels and formats,
+          check that they can support where Treasury is heading, not just where it is now.
+        </p>
+
+        <div class="takeaway" id="takeaway">
+          <p class="label">The takeaway</p>
+          <p class="big">Don't design connectivity around the connection. Design it around what Treasury needs to achieve.</p>
+        </div>
+
+        <div class="post-cta">
+          <h3>Planning a multi-bank TMS programme?</h3>
+          <p>Discuss the connectivity blueprint before the design is locked. A short conversation now can save months of rework later.</p>
+          <div class="btns">
+            <a href="/contact" class="primary">Book a confidential 30-minute triage <span>↗</span></a>
+            <a href="/ttr.pdf" class="secondary">Download the Readiness Check</a>
+          </div>
+        </div>
+
+        <div class="post-author">
+          <img src="/mab3.png" alt="Mabbast Merzaai">
+          <div>
+            <strong>Mabbast Merzaai</strong>
+            <span>Founder, Merzaai · Treasury &amp; Finance Transformation</span>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </div>
+
+  <!-- RELATED -->
+  <section class="post-related">
+    <div class="container">
+      <h2>Continue exploring.</h2>
+      <div class="article-grid">
+        <article class="article-card">
+          <a href="/blogs/why-tms-go-live-can-still-fail" class="card-image">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy">
+          </a>
+          <div class="card-category">Treasury</div>
+          <h3>Why Your TMS Can Go Live Successfully and Still Fail to Transform Treasury</h3>
+          <p>A working system is not the same as a transformed Treasury. Five layers decide whether the value arrives.</p>
+          <div class="card-bottom">
+            <span>7 min read</span>
+            <a href="/blogs/why-tms-go-live-can-still-fail" aria-label="Read article">↗</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <a href="/blogs/cash-visibility-beyond-bank-balances" class="card-image">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy">
+          </a>
+          <div class="card-category">Treasury</div>
+          <h3>Cash Visibility: Why Seeing Your Bank Balances Is Not Enough</h3>
+          <p>Knowing what is in the bank is not the same as knowing your liquidity position.</p>
+          <div class="card-bottom">
+            <span>6 min read</span>
+            <a href="/blogs/cash-visibility-beyond-bank-balances" aria-label="Read article">↗</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <a href="/insights#article-change" class="card-image">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy">
+          </a>
+          <div class="card-category">Transformation</div>
+          <h3>Transformation is not a destination. It is a way of working.</h3>
+          <p>Why lasting change depends on how new ways of working become part of everyday operations.</p>
+          <div class="card-bottom">
+            <span>7 min read</span>
+            <a href="/insights#article-change" aria-label="Read article">↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <div class="eyebrow">The conversation starts here</div>
+        <h2>Have a challenge worth thinking through?</h2>
+        <p>
+          Every business has its own complexities. Let's explore what
+          clarity could make possible for yours.
+        </p>
+      </div>
+      <a href="/contact" class="light-button">
+        Start a conversation <span>↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="/" aria-label="Merzaai home">
+        <img src="/logo2.png" alt="Merzaai">
+      </a>
+      <p>
+        Bringing clarity to complexity. Helping businesses see
+        connections, make informed decisions and move forward.
+      </p>
+    </div>
+
+    <div class="footer-column">
+      <h4>Explore</h4>
+      <a href="/">Home</a>
+      <a href="/what-we-solve">What We Solve</a>
+      <a href="/the-merzaai-method">The Merzaai Method</a>
+      <a href="/insights">Insights</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Merzaai. All rights reserved.</span>
+    <span>Clarity in every connection.</span>
+  </div>
+</footer>
+
+<script>
+/* HEADER STATE + SCROLL PROGRESS */
+(() => {
+  const header = document.getElementById("header");
+  const bar = document.getElementById("progress");
+  let ticking = false;
+  const update = () => {
+    const y = window.scrollY;
+    header.classList.toggle("scrolled", y > 20);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+  update();
+})();
+
+/* MOBILE NAV */
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+menuToggle.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.textContent = isOpen ? "×" : "☰";
+});
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+
+/* TABLE OF CONTENTS: highlight current section */
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  const links = document.querySelectorAll(".post-toc a");
+  const map = new Map([...links].map(a => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.remove("active"));
+        const a = map.get(e.target.id);
+        if (a) a.classList.add("active");
+      }
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
+
+</body>
+</html>
