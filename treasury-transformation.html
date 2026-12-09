@@ -13,6 +13,60 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/transformation.css">
 
+<style>
+/* ---------- download: email form ---------- */
+.dl-form {
+  display: flex; align-items: center; gap: 6px;
+  max-width: 520px; margin-top: 34px; padding: 6px;
+  background: rgba(246,244,232,.08);
+  border: 1px solid rgba(246,244,232,.22);
+  border-radius: 100px;
+  transition: border-color .3s, background .3s;
+}
+.dl-form:focus-within { border-color: rgba(246,244,232,.55); background: rgba(246,244,232,.12); }
+
+.dl-form input {
+  flex: 1; min-width: 0;
+  padding: 0 8px 0 20px;
+  background: transparent; border: 0; outline: none;
+  color: var(--secondary); font: 500 15px var(--sans);
+}
+.dl-form input::placeholder { color: rgba(246,244,232,.5); }
+.dl-form input:-webkit-autofill {
+  -webkit-text-fill-color: var(--secondary);
+  -webkit-box-shadow: 0 0 0 40px var(--third) inset;
+  caret-color: var(--secondary);
+}
+
+.dl-form button {
+  flex: none; display: inline-flex; align-items: center; gap: 14px;
+  padding: 6px 6px 6px 22px;
+  background: var(--secondary); color: var(--third);
+  border: 0; border-radius: 100px; cursor: pointer;
+  font: 700 14px var(--sans);
+  transition: background .3s, transform .35s var(--ease);
+}
+.dl-form button span {
+  width: 38px; height: 38px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--third); color: var(--secondary);
+  transition: transform .35s var(--ease);
+}
+.dl-form button svg { width: 17px; height: 17px; }
+.dl-form button:hover { background: #fff; }
+.dl-form button:hover span { transform: translateX(3px); }
+
+.dl-msg { display: block; min-height: 18px; margin-top: 12px; font-size: 13px; font-weight: 600; }
+.dl-msg.ok { color: #A9D8C2; }
+.dl-msg.err { color: #F0B9A4; }
+.dl-msg:empty + .dl-meta { margin-top: 0; }
+
+@media (max-width: 540px) {
+  .dl-form { flex-direction: column; align-items: stretch; padding: 8px; border-radius: 22px; }
+  .dl-form input { padding: 14px 14px; }
+  .dl-form button { justify-content: space-between; }
+}
+</style>
+
 </head>
 
 <body>
@@ -634,7 +688,7 @@
   </section>
 
   <!-- DOWNLOAD: READINESS PDF -->
-<section class="download" style="padding-block: clamp(48px, 5vw, 80px);">
+<section class="download" id="download" style="padding-block: clamp(48px, 5vw, 80px);">
   <div class="container">
     <div class="dl-card reveal">
 
@@ -652,13 +706,18 @@
           <li>Operating model and technology</li>
         </ul>
 
-        <a class="dl-button" href="ttr.pdf" download="Treasury-Transformation-Readiness.pdf">
-          Download the PDF
-          <span aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          </span>
-        </a>
-        <small class="dl-meta">PDF · Merzaai</small>
+        <form class="dl-form" action="https://api.merzaai.com/get-guide" method="post">
+  <input type="email" name="email" placeholder="Enter your email" aria-label="Your email" required>
+  <button type="submit">
+    Download the PDF
+    <span aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+    </span>
+  </button>
+</form>
+<small class="dl-msg" id="dlMsg" role="status"></small>
+<small class="dl-meta">PDF · Instant download</small>
+<small class="dl-msg" id="dlMsg"></small>
       </div>
 
       <div class="dl-visual" aria-hidden="true">
@@ -845,6 +904,17 @@
 
   items.forEach(el=>io.observe(el));
 })();
+
+const form = document.querySelector(".dl-form");
+const m = document.getElementById("dlMsg");
+form.addEventListener("submit", () => {
+  m.textContent = "✓ Thanks! Your download is starting.";
+  m.className = "dl-msg ok";
+});
+if (new URLSearchParams(location.search).get("sent") === "error") {
+  m.textContent = "Please enter a valid email.";
+  m.className = "dl-msg err";
+}
 </script>
 
 </body>
