@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F6F4E8">
+<title>Stop Trying to Make Your Cash-Flow Forecast Perfect | Merzaai</title>
+<meta name="description" content="Forecast accuracy matters, but it is not the outcome. Five tests for a treasury forecasting and liquidity forecasting process that supports real decisions.">
+<link rel="canonical" href="https://www.merzaai.com/blogs/cash-flow-forecasting-for-decisions">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stop Trying to Make Your Cash-Flow Forecast Perfect">
+<meta property="og:description" content="The purpose of a cash-flow forecast is not to predict the future perfectly. It is to help Treasury prepare for it.">
+<meta property="og:url" content="https://www.merzaai.com/blogs/cash-flow-forecasting-for-decisions">
+<meta property="og:image" content="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=1200&q=85">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/styles/insights.css">
+<link rel="stylesheet" href="/styles/nav-dropdown.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Stop Trying to Make Your Cash-Flow Forecast Perfect",
+  "description": "Forecast accuracy matters, but it is not the outcome. Five tests for a treasury forecasting and liquidity forecasting process that supports real decisions.",
+  "image": "https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=1600&q=85",
+  "author": { "@type": "Person", "name": "Mabbast Merzaai", "url": "https://www.linkedin.com/in/mabbastmerzaai" },
+  "publisher": { "@type": "Organization", "name": "Merzaai", "url": "https://www.merzaai.com" },
+  "mainEntityOfPage": "https://www.merzaai.com/blogs/cash-flow-forecasting-for-decisions"
+}
+</script>
+
+<style>
+/* Page-specific styles for standalone blog posts.
+   Brand: cream #F6F4E8, ink #263F4A, teal #365B6D, muted #647780, gold #B68C5A, panel #D8E2E5 */
+
+.post { --ink:#263F4A; --teal:#365B6D; --muted:#647780; --gold:#B68C5A; --panel:#D8E2E5; --cream:#F6F4E8; }
+
+.post .article-detail { display:block; }
+
+.post-hero { padding: 150px 0 40px; }
+.post-hero .back-link { display:inline-block; margin-bottom:28px; color:var(--muted); text-decoration:none; font-size:15px; }
+.post-hero .back-link:hover { color:var(--teal); }
+.post-category { color:var(--gold); font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:18px; }
+.post-hero h1 {
+  font-family:"Manrope",sans-serif; font-weight:800; color:var(--ink);
+  font-size:clamp(34px,5.2vw,64px); line-height:1.05; letter-spacing:-.03em; max-width:980px; margin:0 0 22px;
+}
+.post-subtitle { font-size:clamp(17px,1.8vw,21px); line-height:1.55; color:var(--muted); max-width:760px; margin:0 0 30px; }
+.post-meta { display:flex; flex-wrap:wrap; gap:10px 26px; font-size:14px; color:var(--muted); }
+.post-meta span { display:inline-flex; align-items:center; gap:8px; }
+.post-meta i { color:var(--teal); }
+
+.post-image { width:100%; aspect-ratio:21/9; object-fit:cover; border-radius:22px; display:block; background:var(--panel); }
+
+.post-layout { display:grid; grid-template-columns: 240px minmax(0,720px); gap:70px; justify-content:center; padding:70px 0 40px; }
+
+.post-toc { position:sticky; top:110px; align-self:start; }
+.post-toc p { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 16px; }
+.post-toc ol { list-style:none; margin:0; padding:0; border-left:1px solid rgba(38,63,74,.15); }
+.post-toc a { display:block; padding:8px 0 8px 18px; margin-left:-1px; border-left:2px solid transparent; color:var(--muted); text-decoration:none; font-size:14px; line-height:1.4; transition:color .2s, border-color .2s; }
+.post-toc a:hover, .post-toc a.active { color:var(--ink); border-left-color:var(--gold); }
+
+.post-body { color:var(--ink); font-size:18px; line-height:1.75; }
+.post-body > p { margin:0 0 22px; }
+.post-body .lead { font-size:21px; line-height:1.6; color:var(--ink); font-weight:500; }
+.post-body h2 {
+  font-family:"Manrope",sans-serif; font-weight:800; font-size:clamp(25px,2.6vw,32px);
+  line-height:1.2; letter-spacing:-.02em; margin:60px 0 18px; scroll-margin-top:110px;
+}
+.post-body h2 .num { display:block; font-size:13px; letter-spacing:.14em; color:var(--gold); margin-bottom:10px; }
+.post-body ul { margin:0 0 24px; padding:0; list-style:none; }
+.post-body ul li { position:relative; padding-left:28px; margin-bottom:12px; }
+.post-body ul li::before { content:""; position:absolute; left:4px; top:.72em; width:8px; height:8px; border-radius:50%; background:var(--gold); }
+.post-body strong { color:var(--ink); font-weight:700; }
+
+.post-quote {
+  margin:44px 0; padding:6px 0 6px 28px; border-left:3px solid var(--gold);
+  font-family:"Manrope",sans-serif; font-weight:700; font-size:clamp(21px,2.2vw,27px); line-height:1.35; color:var(--teal);
+}
+
+.option-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:28px 0 28px; }
+.option-card { background:#fff; border:1px solid rgba(38,63,74,.1); border-radius:16px; padding:22px 20px; }
+.option-card i { font-size:20px; color:var(--teal); margin-bottom:14px; display:block; }
+.option-card h3 { font-family:"Manrope",sans-serif; font-size:17px; font-weight:800; margin:0 0 8px; color:var(--ink); }
+.option-card p { font-size:15px; line-height:1.55; color:var(--muted); margin:0; }
+
+.question-box { background:var(--panel); border-radius:18px; padding:28px 30px; margin:28px 0 30px; }
+.question-box p.label { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); margin:0 0 14px; }
+.question-box ul { margin:0; }
+.question-box ul li { margin-bottom:10px; }
+.question-box ul li::before { background:var(--teal); }
+
+.takeaway { background:var(--ink); color:var(--cream); border-radius:22px; padding:40px 38px; margin:60px 0 10px; }
+.takeaway p.label { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 14px; }
+.takeaway p.big { font-family:"Manrope",sans-serif; font-weight:800; font-size:clamp(22px,2.6vw,30px); line-height:1.3; margin:0; color:#fff; }
+
+.post-cta { border:1px solid rgba(38,63,74,.14); border-radius:22px; padding:34px 36px; margin:40px 0 0; background:#fff; }
+.post-cta h3 { font-family:"Manrope",sans-serif; font-weight:800; font-size:24px; line-height:1.25; color:var(--ink); margin:0 0 10px; }
+.post-cta p { color:var(--muted); font-size:16px; line-height:1.6; margin:0 0 22px; }
+.post-cta .btns { display:flex; flex-wrap:wrap; gap:12px; }
+.post-cta a { display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:999px; font-weight:600; font-size:15px; text-decoration:none; }
+.post-cta .primary { background:var(--teal); color:#fff; }
+.post-cta .primary:hover { background:var(--ink); }
+.post-cta .secondary { border:1px solid rgba(38,63,74,.25); color:var(--ink); }
+.post-cta .secondary:hover { border-color:var(--teal); color:var(--teal); }
+
+.post-author { display:flex; align-items:center; gap:16px; margin-top:44px; padding-top:30px; border-top:1px solid rgba(38,63,74,.12); }
+.post-author img { width:56px; height:56px; border-radius:50%; object-fit:cover; background:var(--panel); }
+.post-author strong { display:block; font-family:"Manrope",sans-serif; color:var(--ink); }
+.post-author span { font-size:14px; color:var(--muted); }
+
+.post-related { padding:70px 0 90px; }
+.post-related h2 { font-family:"Manrope",sans-serif; font-weight:800; color:var(--ink); font-size:clamp(28px,3.4vw,42px); letter-spacing:-.02em; margin:0 0 34px; }
+
+@media (max-width: 980px) {
+  .post-layout { grid-template-columns:1fr; gap:0; padding-top:40px; }
+  .post-toc { display:none; }
+}
+@media (max-width: 700px) {
+  .post-hero { padding:120px 0 30px; }
+  .post-image { aspect-ratio:4/3; border-radius:16px; }
+  .post-body { font-size:17px; }
+  .post-body .lead { font-size:19px; }
+  .option-grid { grid-template-columns:1fr; }
+  .question-box, .takeaway, .post-cta { padding:26px 22px; }
+}
+
+.layers { display:grid; gap:12px; margin:28px 0 30px; }
+.layer { display:grid; grid-template-columns:48px 1fr; gap:16px; align-items:start; background:#fff; border:1px solid rgba(38,63,74,.1); border-radius:16px; padding:20px 22px; }
+.layer i { width:48px; height:48px; border-radius:12px; background:var(--panel); color:var(--teal); display:grid; place-items:center; font-size:19px; }
+.layer h3 { font-family:"Manrope",sans-serif; font-size:17px; font-weight:800; margin:2px 0 4px; color:var(--ink); }
+.layer p { font-size:15px; line-height:1.55; color:var(--muted); margin:0; }
+.example { background:#fff; border:1px solid rgba(38,63,74,.12); border-radius:18px; padding:28px 30px; margin:28px 0 30px; }
+.example p.label { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0 0 16px; }
+.example table { width:100%; border-collapse:collapse; font-size:16px; }
+.example td { padding:12px 0; border-bottom:1px solid rgba(38,63,74,.1); vertical-align:top; }
+.example td:last-child { text-align:right; font-family:"Manrope",sans-serif; font-weight:800; color:var(--ink); white-space:nowrap; padding-left:16px; }
+.example tr.total td { border-bottom:none; color:var(--teal); font-weight:700; }
+.example .note { font-size:14px; color:var(--muted); margin:16px 0 0; }
+@media (max-width:700px){ .example{padding:22px 18px;} .example table{font-size:15px;} }
+</style>
+</head>
+
+<body class="post">
+
+<div class="progress" id="progress"></div>
+
+<header class="header" id="header">
+  <a href="/" class="logo" aria-label="Merzaai home">
+    <img src="/logo2.png" alt="Merzaai">
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <nav class="nav" id="mainNav">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/what-we-solve">What We Solve</a>
+
+    <div class="nav-drop">
+      <a href="/treasury-transformation" class="nav-drop-toggle" aria-haspopup="true">
+        Treasury Transformation <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i>
+      </a>
+      <div class="nav-drop-menu">
+        <a href="/transformation-clarity">
+          <span class="nav-drop-ico"><i class="fa-solid fa-compass" aria-hidden="true"></i></span>
+          <span>
+            <strong>Transformation Clarity</strong>
+            <small>When change is busy but stuck</small>
+          </span>
+        </a>
+        <a href="/the-psychology-of-transformation">
+          <span class="nav-drop-ico"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+          <span>
+            <strong>The Psychology of Transformation</strong>
+            <small>Why people resist change, and how to move them</small>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <a href="/the-merzaai-method">The Merzaai Method</a>
+    <a href="/insights">Insights</a>
+    <a href="/contact" class="nav-cta">Let's Talk ↗</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="post-hero">
+    <div class="container">
+      <a href="/insights" class="back-link">← Back to all insights</a>
+      <div class="post-category">Treasury · Forecasting</div>
+      <h1>Stop Trying to Make Your Cash-Flow Forecast Perfect</h1>
+      <p class="post-subtitle">The purpose of a cash-flow forecast is not to predict the future perfectly. It is to help Treasury prepare for it.</p>
+      <div class="post-meta">
+        <span><i class="fa-regular fa-user"></i> Mabbast Merzaai</span>
+        <span><i class="fa-regular fa-clock"></i> 7 min read</span>
+        <span><i class="fa-regular fa-bookmark"></i> Merzaai Perspectives</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <img class="post-image"
+      src="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=1600&q=85"
+      alt="Hand-drawn line chart on paper beside pens and a ruler">
+  </div>
+
+  <!-- BODY -->
+  <div class="container">
+    <div class="post-layout">
+
+      <aside class="post-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#theatre">1. Accuracy theatre</a></li>
+          <li><a href="#tests">2. Five tests of usefulness</a></li>
+          <li><a href="#loop">3. The improvement loop</a></li>
+          <li><a href="#measure">4. The right measure</a></li>
+          <li><a href="#takeaway">The takeaway</a></li>
+        </ol>
+      </aside>
+
+      <article class="post-body">
+
+        <p class="lead">
+          Forecast accuracy matters, but it is not the end outcome. A useful forecast shows where, when and why liquidity may change, early enough for someone to act.
+        </p>
+
+        <p>In many organisations, the conversation about cash-flow forecasting begins and ends with one question: how accurate was it? The percentage is reported, explained and defended. Meanwhile, the decisions the forecast was meant to support, about funding, investment, hedging and working capital, are often taken with little reference to it.</p>
+
+        <p>That is a poor return on the effort. Entities submit numbers, Treasury consolidates them, and the cycle starts again. The forecast becomes a reporting exercise when it should be a management tool.</p>
+
+        <h2 id="theatre"><span class="num">01</span>Challenge accuracy theatre</h2>
+
+        <p>Accuracy theatre is what happens when the headline figure looks reassuring but tells management very little about risk. A group forecast can be 95% accurate and still miss a material shortfall in one entity or one currency.</p>
+
+        <div class="example">
+          <p class="label">Illustrative example: closing cash, in millions</p>
+          <table>
+            <tr><td>&nbsp;</td><td style="text-align:right">Forecast</td><td>Actual</td></tr>
+            <tr><td>Entity A</td><td style="text-align:right">60</td><td>72</td></tr>
+            <tr><td>Entity B</td><td style="text-align:right">30</td><td>28</td></tr>
+            <tr><td>Entity C (foreign currency)</td><td style="text-align:right">10</td><td>−5</td></tr>
+            <tr class="total"><td>Group</td><td style="text-align:right">100</td><td>95</td></tr>
+          </table>
+          <p class="note">These figures are invented to show the point. The group result is within 5% of forecast, yet Entity C is 15 million short and overdrawn.</p>
+        </div>
+
+        <p>The surplus in one entity offsets the gap in another on paper. In practice, that cash may be in the wrong currency, subject to local restrictions or impossible to move in time. Aggregate accuracy can hide precisely the errors that matter for decisions.</p>
+
+        <div class="post-quote">
+          A forecast can be accurate in total and wrong everywhere it counts.
+        </div>
+
+        <p>The questions worth asking are different. Where could cash fall short of what is needed? When would that happen? What is driving it, and how much time would there be to respond? A forecast that answers these can be useful even when individual lines are imperfect. One that cannot is of limited value, however close its total.</p>
+
+        <h2 id="tests"><span class="num">02</span>Five tests of usefulness</h2>
+
+        <p>Before trying to improve the number, test whether the forecast is built to be used. These five questions apply to any liquidity forecasting process, whatever tool sits behind it.</p>
+
+        <div class="layers">
+          <div class="layer">
+            <i class="fa-solid fa-binoculars" aria-hidden="true"></i>
+            <div><h3>Horizon</h3><p>Which decisions need 13-week, three-month or annual visibility? Short-term funding and capital planning rarely need the same view.</p></div>
+          </div>
+          <div class="layer">
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <div><h3>Granularity</h3><p>Can you see the position by entity, currency, region and cash-flow category, at the level where action is taken?</p></div>
+          </div>
+          <div class="layer">
+            <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+            <div><h3>Ownership</h3><p>Who owns each input and each assumption? A figure that nobody owns cannot be challenged or improved.</p></div>
+          </div>
+          <div class="layer">
+            <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>
+            <div><h3>Variance learning</h3><p>Why did actuals differ from forecast, and what should change next time?</p></div>
+          </div>
+          <div class="layer">
+            <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+            <div><h3>Decision use</h3><p>Which funding, investment, FX or working-capital decisions rely on it, and who takes them?</p></div>
+          </div>
+        </div>
+
+        <p>The last test is the most revealing. If nobody can name a decision that would change because of the forecast, more precision will not make it more useful.</p>
+
+        <p>Horizon and granularity deserve particular care. More detail is not always better: every extra line has to be collected, checked and explained. Ask for the level of detail that a decision requires, and accept a broader view where it does not.</p>
+
+        <p>Ownership is often where the process weakens. Treasury may own the consolidation, but it rarely controls the information. Sales, procurement, payroll, tax and project teams each hold part of the picture. Name an owner for each material input, agree when it is due and make clear which assumptions that person is expected to stand behind.</p>
+
+        <h2 id="loop"><span class="num">03</span>The improvement loop</h2>
+
+        <p>Good treasury forecasting is not a model that is designed once. It is a cycle that learns.</p>
+
+        <div class="option-grid">
+          <div class="option-card">
+            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            <h3>1. Forecast</h3>
+            <p>Set out expected flows and the assumptions behind them.</p>
+          </div>
+          <div class="option-card">
+            <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+            <h3>2. Compare</h3>
+            <p>Measure the forecast against actuals at a useful level of detail.</p>
+          </div>
+          <div class="option-card">
+            <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
+            <h3>3. Diagnose</h3>
+            <p>Separate timing, amount, classification and missing-information errors.</p>
+          </div>
+          <div class="option-card">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+            <h3>4. Improve</h3>
+            <p>Change the assumption, source or process that caused the variance.</p>
+          </div>
+          <div class="option-card">
+            <i class="fa-solid fa-arrow-rotate-right" aria-hidden="true"></i>
+            <h3>5. Use</h3>
+            <p>Carry the insight into the next decision cycle.</p>
+          </div>
+        </div>
+
+        <p>The diagnosis step is where the value is. A receipt that arrived a week late needs a different response from a payment that was never submitted. Without that distinction, variance commentary becomes a ritual and the same errors return.</p>
+
+        <p>Business teams also need to see what happens with their input. If they supply figures and hear nothing back, quality tends to fall. A short conversation about what moved, and why, is often worth more than another template.</p>
+
+        <p>The loop needs a regular rhythm. A short, fixed review after each cycle, focused on material variances and the decisions ahead, is usually enough. Record what was changed and why, so that the next review can test whether it worked. Without that record, learning depends on memory and is lost when people move on.</p>
+
+        <h2 id="measure"><span class="num">04</span>The right measure</h2>
+
+        <p>Accuracy still belongs on the dashboard. It simply should not stand alone. Alongside it, consider:</p>
+
+        <div class="question-box">
+          <p class="label">Measures of a useful forecast</p>
+        <ul>
+          <li><strong>Timeliness:</strong> does it arrive before the decision, or after it?</li>
+          <li><strong>Coverage:</strong> how much of the group's cash flow and entities does it include?</li>
+          <li><strong>Bias:</strong> is the forecast consistently optimistic or cautious?</li>
+          <li><strong>Variance explanation:</strong> are material differences understood and attributed?</li>
+          <li><strong>Decision impact:</strong> is there evidence that a decision was improved, brought forward or avoided?</li>
+        </ul>
+        </div>
+
+        <p>A persistent bias, for example, is often easier to correct than random error, and it can be more dangerous if it goes unnoticed. Evidence of decision use keeps the whole effort honest.</p>
+
+        <p>The CFO has a part to play too. If leadership asks only for the accuracy percentage, teams will manage the percentage. Asking what the forecast shows, what has changed since last time and which choices it affects sends a different signal. It also makes it safer to report an uncomfortable position early, which is when the information is most valuable.</p>
+
+        <p>Whether the work is led internally or with a cash flow forecasting consultant, the starting point is the same: agree the decisions first, then design the forecast around them.</p>
+
+        <div class="takeaway" id="takeaway">
+          <p class="label">The takeaway</p>
+          <p class="big">Forecast accuracy is a means. Better liquidity decisions are the outcome.</p>
+        </div>
+
+        <div class="post-cta">
+          <h3>Make your forecast useful for decisions.</h3>
+          <p>Use a Forecasting Improvement Sprint to redesign ownership, cadence, assumptions, variance learning and decision use.</p>
+          <div class="btns">
+            <a href="/contact" class="primary">Book a confidential 30-minute triage <span>↗</span></a>
+            <a href="/ttr.pdf" class="secondary">Download the Readiness Check</a>
+          </div>
+        </div>
+
+        <div class="post-author">
+          <img src="/mab3.png" alt="Mabbast Merzaai">
+          <div>
+            <strong>Mabbast Merzaai</strong>
+            <span>Founder, Merzaai · Treasury &amp; Finance Transformation</span>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </div>
+
+  <!-- RELATED -->
+  <section class="post-related">
+    <div class="container">
+      <h2>Continue exploring.</h2>
+      <div class="article-grid">
+        <article class="article-card">
+          <a href="/blogs/treasury-target-operating-model" class="card-image">
+            <img src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy">
+          </a>
+          <div class="card-category">Treasury</div>
+          <h3>A Treasury Target Operating Model Is Not an Organisation Chart</h3>
+          <p>The organisation chart should follow the design of Treasury's purpose, services, ownership and controls.</p>
+          <div class="card-bottom">
+            <span>7 min read</span>
+            <a href="/blogs/treasury-target-operating-model" aria-label="Read article">↗</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <a href="/blogs/ai-in-treasury" class="card-image">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy">
+          </a>
+          <div class="card-category">Treasury</div>
+          <h3>AI in Treasury: Start With the Business Decision, Not the Technology</h3>
+          <p>Ask which Treasury decision would materially improve before asking where AI could be used.</p>
+          <div class="card-bottom">
+            <span>7 min read</span>
+            <a href="/blogs/ai-in-treasury" aria-label="Read article">↗</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <a href="/blogs/cash-visibility-beyond-bank-balances" class="card-image">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy">
+          </a>
+          <div class="card-category">Treasury</div>
+          <h3>Cash Visibility: Why Seeing Your Bank Balances Is Not Enough</h3>
+          <p>Knowing what is in the bank is not the same as knowing your liquidity position.</p>
+          <div class="card-bottom">
+            <span>6 min read</span>
+            <a href="/blogs/cash-visibility-beyond-bank-balances" aria-label="Read article">↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <div class="eyebrow">The conversation starts here</div>
+        <h2>Have a challenge worth thinking through?</h2>
+        <p>
+          Every business has its own complexities. Let's explore what
+          clarity could make possible for yours.
+        </p>
+      </div>
+      <a href="/contact" class="light-button">
+        Start a conversation <span>↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="/" aria-label="Merzaai home">
+        <img src="/logo2.png" alt="Merzaai">
+      </a>
+      <p>
+        Bringing clarity to complexity. Helping businesses see
+        connections, make informed decisions and move forward.
+      </p>
+    </div>
+
+    <div class="footer-column">
+      <h4>Explore</h4>
+      <a href="/">Home</a>
+      <a href="/what-we-solve">What We Solve</a>
+      <a href="/the-merzaai-method">The Merzaai Method</a>
+      <a href="/insights">Insights</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Merzaai. All rights reserved.</span>
+    <span>Clarity in every connection.</span>
+  </div>
+</footer>
+
+<script>
+/* HEADER STATE + SCROLL PROGRESS */
+(() => {
+  const header = document.getElementById("header");
+  const bar = document.getElementById("progress");
+  let ticking = false;
+  const update = () => {
+    const y = window.scrollY;
+    header.classList.toggle("scrolled", y > 20);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+  update();
+})();
+
+/* MOBILE NAV */
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+menuToggle.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.textContent = isOpen ? "×" : "☰";
+});
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+
+/* TABLE OF CONTENTS: highlight current section */
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  const links = document.querySelectorAll(".post-toc a");
+  const map = new Map([...links].map(a => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.remove("active"));
+        const a = map.get(e.target.id);
+        if (a) a.classList.add("active");
+      }
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
+
+</body>
+</html>

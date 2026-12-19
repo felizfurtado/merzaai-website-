@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F6F4E8">
+<title>AI in Treasury: Start With the Business Decision, Not the Technology | Merzaai</title>
+<meta name="description" content="AI for treasury starts with a decision, not a tool. How to choose treasury AI use cases, test data readiness, define business logic and protect accountability.">
+<link rel="canonical" href="https://www.merzaai.com/blogs/ai-in-treasury">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI in Treasury: Start With the Business Decision, Not the Technology">
+<meta property="og:description" content="AI without good data is useless. AI without business logic can become dangerous.">
+<meta property="og:url" content="https://www.merzaai.com/blogs/ai-in-treasury">
+<meta property="og:image" content="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=85">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/styles/insights.css">
+<link rel="stylesheet" href="/styles/nav-dropdown.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI in Treasury: Start With the Business Decision, Not the Technology",
+  "description": "AI for treasury starts with a decision, not a tool. How to choose treasury AI use cases, test data readiness, define business logic and protect accountability.",
+  "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=85",
+  "author": { "@type": "Person", "name": "Mabbast Merzaai", "url": "https://www.linkedin.com/in/mabbastmerzaai" },
+  "publisher": { "@type": "Organization", "name": "Merzaai", "url": "https://www.merzaai.com" },
+  "mainEntityOfPage": "https://www.merzaai.com/blogs/ai-in-treasury"
+}
+</script>
+
+<style>
+/* Page-specific styles for standalone blog posts.
+   Brand: cream #F6F4E8, ink #263F4A, teal #365B6D, muted #647780, gold #B68C5A, panel #D8E2E5 */
+
+.post { --ink:#263F4A; --teal:#365B6D; --muted:#647780; --gold:#B68C5A; --panel:#D8E2E5; --cream:#F6F4E8; }
+
+.post .article-detail { display:block; }
+
+.post-hero { padding: 150px 0 40px; }
+.post-hero .back-link { display:inline-block; margin-bottom:28px; color:var(--muted); text-decoration:none; font-size:15px; }
+.post-hero .back-link:hover { color:var(--teal); }
+.post-category { color:var(--gold); font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:18px; }
+.post-hero h1 {
+  font-family:"Manrope",sans-serif; font-weight:800; color:var(--ink);
+  font-size:clamp(34px,5.2vw,64px); line-height:1.05; letter-spacing:-.03em; max-width:980px; margin:0 0 22px;
+}
+.post-subtitle { font-size:clamp(17px,1.8vw,21px); line-height:1.55; color:var(--muted); max-width:760px; margin:0 0 30px; }
+.post-meta { display:flex; flex-wrap:wrap; gap:10px 26px; font-size:14px; color:var(--muted); }
+.post-meta span { display:inline-flex; align-items:center; gap:8px; }
+.post-meta i { color:var(--teal); }
+
+.post-image { width:100%; aspect-ratio:21/9; object-fit:cover; border-radius:22px; display:block; background:var(--panel); }
+
+.post-layout { display:grid; grid-template-columns: 240px minmax(0,720px); gap:70px; justify-content:center; padding:70px 0 40px; }
+
+.post-toc { position:sticky; top:110px; align-self:start; }
+.post-toc p { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 16px; }
+.post-toc ol { list-style:none; margin:0; padding:0; border-left:1px solid rgba(38,63,74,.15); }
+.post-toc a { display:block; padding:8px 0 8px 18px; margin-left:-1px; border-left:2px solid transparent; color:var(--muted); text-decoration:none; font-size:14px; line-height:1.4; transition:color .2s, border-color .2s; }
+.post-toc a:hover, .post-toc a.active { color:var(--ink); border-left-color:var(--gold); }
+
+.post-body { color:var(--ink); font-size:18px; line-height:1.75; }
+.post-body > p { margin:0 0 22px; }
+.post-body .lead { font-size:21px; line-height:1.6; color:var(--ink); font-weight:500; }
+.post-body h2 {
+  font-family:"Manrope",sans-serif; font-weight:800; font-size:clamp(25px,2.6vw,32px);
+  line-height:1.2; letter-spacing:-.02em; margin:60px 0 18px; scroll-margin-top:110px;
+}
+.post-body h2 .num { display:block; font-size:13px; letter-spacing:.14em; color:var(--gold); margin-bottom:10px; }
+.post-body ul { margin:0 0 24px; padding:0; list-style:none; }
+.post-body ul li { position:relative; padding-left:28px; margin-bottom:12px; }
+.post-body ul li::before { content:""; position:absolute; left:4px; top:.72em; width:8px; height:8px; border-radius:50%; background:var(--gold); }
+.post-body strong { color:var(--ink); font-weight:700; }
+
+.post-quote {
+  margin:44px 0; padding:6px 0 6px 28px; border-left:3px solid var(--gold);
+  font-family:"Manrope",sans-serif; font-weight:700; font-size:clamp(21px,2.2vw,27px); line-height:1.35; color:var(--teal);
+}
+
+.option-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:28px 0 28px; }
+.option-card { background:#fff; border:1px solid rgba(38,63,74,.1); border-radius:16px; padding:22px 20px; }
+.option-card i { font-size:20px; color:var(--teal); margin-bottom:14px; display:block; }
+.option-card h3 { font-family:"Manrope",sans-serif; font-size:17px; font-weight:800; margin:0 0 8px; color:var(--ink); }
+.option-card p { font-size:15px; line-height:1.55; color:var(--muted); margin:0; }
+
+.question-box { background:var(--panel); border-radius:18px; padding:28px 30px; margin:28px 0 30px; }
+.question-box p.label { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); margin:0 0 14px; }
+.question-box ul { margin:0; }
+.question-box ul li { margin-bottom:10px; }
+.question-box ul li::before { background:var(--teal); }
+
+.takeaway { background:var(--ink); color:var(--cream); border-radius:22px; padding:40px 38px; margin:60px 0 10px; }
+.takeaway p.label { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 14px; }
+.takeaway p.big { font-family:"Manrope",sans-serif; font-weight:800; font-size:clamp(22px,2.6vw,30px); line-height:1.3; margin:0; color:#fff; }
+
+.post-cta { border:1px solid rgba(38,63,74,.14); border-radius:22px; padding:34px 36px; margin:40px 0 0; background:#fff; }
+.post-cta h3 { font-family:"Manrope",sans-serif; font-weight:800; font-size:24px; line-height:1.25; color:var(--ink); margin:0 0 10px; }
+.post-cta p { color:var(--muted); font-size:16px; line-height:1.6; margin:0 0 22px; }
+.post-cta .btns { display:flex; flex-wrap:wrap; gap:12px; }
+.post-cta a { display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:999px; font-weight:600; font-size:15px; text-decoration:none; }
+.post-cta .primary { background:var(--teal); color:#fff; }
+.post-cta .primary:hover { background:var(--ink); }
+.post-cta .secondary { border:1px solid rgba(38,63,74,.25); color:var(--ink); }
+.post-cta .secondary:hover { border-color:var(--teal); color:var(--teal); }
+
+.post-author { display:flex; align-items:center; gap:16px; margin-top:44px; padding-top:30px; border-top:1px solid rgba(38,63,74,.12); }
+.post-author img { width:56px; height:56px; border-radius:50%; object-fit:cover; background:var(--panel); }
+.post-author strong { display:block; font-family:"Manrope",sans-serif; color:var(--ink); }
+.post-author span { font-size:14px; color:var(--muted); }
+
+.post-related { padding:70px 0 90px; }
+.post-related h2 { font-family:"Manrope",sans-serif; font-weight:800; color:var(--ink); font-size:clamp(28px,3.4vw,42px); letter-spacing:-.02em; margin:0 0 34px; }
+
+@media (max-width: 980px) {
+  .post-layout { grid-template-columns:1fr; gap:0; padding-top:40px; }
+  .post-toc { display:none; }
+}
+@media (max-width: 700px) {
+  .post-hero { padding:120px 0 30px; }
+  .post-image { aspect-ratio:4/3; border-radius:16px; }
+  .post-body { font-size:17px; }
+  .post-body .lead { font-size:19px; }
+  .option-grid { grid-template-columns:1fr; }
+  .question-box, .takeaway, .post-cta { padding:26px 22px; }
+}
+
+.layers { display:grid; gap:12px; margin:28px 0 30px; }
+.layer { display:grid; grid-template-columns:48px 1fr; gap:16px; align-items:start; background:#fff; border:1px solid rgba(38,63,74,.1); border-radius:16px; padding:20px 22px; }
+.layer i { width:48px; height:48px; border-radius:12px; background:var(--panel); color:var(--teal); display:grid; place-items:center; font-size:19px; }
+.layer h3 { font-family:"Manrope",sans-serif; font-size:17px; font-weight:800; margin:2px 0 4px; color:var(--ink); }
+.layer p { font-size:15px; line-height:1.55; color:var(--muted); margin:0; }
+.example { background:#fff; border:1px solid rgba(38,63,74,.12); border-radius:18px; padding:28px 30px; margin:28px 0 30px; }
+.example p.label { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0 0 16px; }
+.example table { width:100%; border-collapse:collapse; font-size:16px; }
+.example td { padding:12px 0; border-bottom:1px solid rgba(38,63,74,.1); vertical-align:top; }
+.example td:last-child { text-align:right; font-family:"Manrope",sans-serif; font-weight:800; color:var(--ink); white-space:nowrap; padding-left:16px; }
+.example tr.total td { border-bottom:none; color:var(--teal); font-weight:700; }
+.example .note { font-size:14px; color:var(--muted); margin:16px 0 0; }
+@media (max-width:700px){ .example{padding:22px 18px;} .example table{font-size:15px;} }
+</style>
+</head>
+
+<body class="post">
+
+<div class="progress" id="progress"></div>
+
+<header class="header" id="header">
+  <a href="/" class="logo" aria-label="Merzaai home">
+    <img src="/logo2.png" alt="Merzaai">
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <nav class="nav" id="mainNav">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/what-we-solve">What We Solve</a>
+
+    <div class="nav-drop">
+      <a href="/treasury-transformation" class="nav-drop-toggle" aria-haspopup="true">
+        Treasury Transformation <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i>
+      </a>
+      <div class="nav-drop-menu">
+        <a href="/transformation-clarity">
+          <span class="nav-drop-ico"><i class="fa-solid fa-compass" aria-hidden="true"></i></span>
+          <span>
+            <strong>Transformation Clarity</strong>
+            <small>When change is busy but stuck</small>
+          </span>
+        </a>
+        <a href="/the-psychology-of-transformation">
+          <span class="nav-drop-ico"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+          <span>
+            <strong>The Psychology of Transformation</strong>
+            <small>Why people resist change, and how to move them</small>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <a href="/the-merzaai-method">The Merzaai Method</a>
+    <a href="/insights">Insights</a>
+    <a href="/contact" class="nav-cta">Let's Talk ↗</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="post-hero">
+    <div class="container">
+      <a href="/insights" class="back-link">← Back to all insights</a>
+      <div class="post-category">Treasury · AI</div>
+      <h1>AI in Treasury: Start With the Business Decision, Not the Technology</h1>
+      <p class="post-subtitle">AI without good data is useless. AI without business logic can become dangerous.</p>
+      <div class="post-meta">
+        <span><i class="fa-regular fa-user"></i> Mabbast Merzaai</span>
+        <span><i class="fa-regular fa-clock"></i> 7 min read</span>
+        <span><i class="fa-regular fa-bookmark"></i> Merzaai Perspectives</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <img class="post-image"
+      src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=85"
+      alt="Colleagues discussing work around a table with laptops">
+  </div>
+
+  <!-- BODY -->
+  <div class="container">
+    <div class="post-layout">
+
+      <aside class="post-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#decision">1. Start with a decision</a></li>
+          <li><a href="#data">2. Test data readiness</a></li>
+          <li><a href="#logic">3. Specify business logic</a></li>
+          <li><a href="#accountability">4. Protect accountability</a></li>
+          <li><a href="#prioritise">5. Prioritise use cases</a></li>
+          <li><a href="#takeaway">The takeaway</a></li>
+        </ol>
+      </aside>
+
+      <article class="post-body">
+
+        <p class="lead">
+          The right starting point is not "Where can we use AI?" It is "Which Treasury decision or activity would materially improve with better prediction, classification, analysis or automation?"
+        </p>
+
+        <p>Interest in AI for treasury is understandable. Much of the function's work involves large volumes of data, repeated judgements and time pressure. The risk is that a tool is selected first and a purpose is found for it afterwards.</p>
+
+        <p>That order tends to produce impressive demonstrations and limited change. Worse, it can place automated outputs into processes where nobody has agreed what a correct answer looks like.</p>
+
+        <h2 id="decision"><span class="num">01</span>Start with a decision or activity</h2>
+
+        <p>Name the decision or activity, the person responsible for it and what better would mean: faster, earlier, more complete or more consistent. Common treasury AI use cases include:</p>
+
+        <div class="option-grid">
+          <div class="option-card">
+            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            <h3>Cash forecasting</h3>
+            <p>Using patterns in history and current information to challenge expected flows.</p>
+          </div>
+          <div class="option-card">
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <h3>Transaction categorisation</h3>
+            <p>Assigning bank transactions to consistent cash-flow categories.</p>
+          </div>
+          <div class="option-card">
+            <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+            <h3>Reconciliation and exceptions</h3>
+            <p>Matching items and drawing attention to what does not fit.</p>
+          </div>
+          <div class="option-card">
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+            <h3>Scenario analysis</h3>
+            <p>Exploring how changes in assumptions could affect liquidity or exposure.</p>
+          </div>
+          <div class="option-card">
+            <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+            <h3>Treasury reporting</h3>
+            <p>Preparing draft commentary and analysis for human review.</p>
+          </div>
+          <div class="option-card">
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <h3>Bank-fee analysis</h3>
+            <p>Identifying charges that differ from agreed terms or expectations.</p>
+          </div>
+        </div>
+
+        <p>Not every one of these needs AI. Some are better solved by clearer rules, better integration or conventional treasury automation. That is a useful finding, not a disappointment.</p>
+
+        <p>Be precise about the problem. "Improve forecasting" is too broad to test. "Identify, earlier, the entities likely to need funding in the coming weeks" can be measured, has an obvious owner and points to the data required. The narrower statement also makes it easier to judge whether AI is the right answer at all.</p>
+
+        <h2 id="data"><span class="num">02</span>Test data readiness</h2>
+
+        <p>A model can only work with what it is given. Before discussing algorithms, test the data for the chosen use case.</p>
+
+        <div class="question-box">
+          <p class="label">Data readiness questions</p>
+        <ul>
+          <li>Is the data <strong>available</strong>, without manual collection each time?</li>
+          <li>Is it <strong>complete</strong> across the entities, banks and currencies in scope?</li>
+          <li>Is it <strong>timely</strong> enough for the decision it supports?</li>
+          <li>Is it <strong>sufficiently clean</strong>, and are known errors corrected at source?</li>
+          <li>Are <strong>definitions consistent</strong> between teams and systems?</li>
+          <li>Can it be used <strong>lawfully and securely</strong>, including by any external provider?</li>
+        </ul>
+        </div>
+
+        <p>AI cash forecasting is a good illustration. If entities classify the same flow differently, or history contains unexplained manual adjustments, the model may learn the inconsistency and repeat it with apparent confidence.</p>
+
+        <p>Readiness does not mean perfection. It means knowing the limits of the data and deciding whether they are acceptable for this purpose. A draft report commentary can tolerate more gaps than an output that influences funding or payments. Involve IT, information security and legal colleagues early, so that access and confidentiality questions do not surface after the pilot has been built.</p>
+
+        <h2 id="logic"><span class="num">03</span>Specify business logic</h2>
+
+        <p>Data describes what happened. Business logic explains what it means and what to do about it. That logic often lives in the heads of experienced people, and it needs to be made explicit.</p>
+
+        <ul>
+          <li>What constitutes an exception?</li>
+          <li>Which assumptions and thresholds apply, and who may change them?</li>
+          <li>What action should follow an output?</li>
+          <li>Which Treasury policy or risk appetite governs the answer?</li>
+        </ul>
+
+        <p>Without these answers, an alert is only noise. With them, the output can be connected to a defined response, and the response can be tested against policy.</p>
+
+        <div class="post-quote">
+          Do not ask a model to settle a question that Treasury has not settled for itself.
+        </div>
+
+        <p>Take exception detection as an example. An unusual payment might be one that is large for that entity, goes to a new beneficiary, falls outside the normal cycle or departs from an approved account. Someone has to decide which of these matter, at what threshold, and whether the response is to notify, hold or escalate. The tool can apply the rules and suggest patterns, but Treasury must own them.</p>
+
+        <h2 id="accountability"><span class="num">04</span>Protect accountability</h2>
+
+        <p>Automation can make ownership less visible. A recommendation appears on a screen, people assume someone has checked it, and responsibility spreads until it rests with no one. Design against this from the start.</p>
+
+        <div class="layers">
+          <div class="layer">
+            <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+            <div><h3>Decision ownership</h3><p>A named person remains accountable for the decision, whatever produced the recommendation.</p></div>
+          </div>
+          <div class="layer">
+            <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+            <div><h3>Human review</h3><p>Define which recommendations require review before action, particularly where cash moves or risk changes.</p></div>
+          </div>
+          <div class="layer">
+            <i class="fa-solid fa-wave-square" aria-hidden="true"></i>
+            <div><h3>Monitoring</h3><p>Track errors, bias and model drift, and agree what triggers a pause.</p></div>
+          </div>
+          <div class="layer">
+            <i class="fa-solid fa-comments" aria-hidden="true"></i>
+            <div><h3>Explanation and challenge</h3><p>Users must be able to understand why a result was produced and dispute it.</p></div>
+          </div>
+        </div>
+
+        <p>Controls that apply to people should apply to automated steps as well. Segregation of duties, approval limits and audit trails do not become less important because a task runs faster. Keep a record of the inputs, the output, the action taken and who approved it.</p>
+
+        <h2 id="prioritise"><span class="num">05</span>Prioritise use cases</h2>
+
+        <p>Score each candidate on the same five criteria, then discuss the scores openly. The conversation is usually as valuable as the ranking.</p>
+
+        <div class="question-box">
+          <p class="label">Score each use case on</p>
+        <ul>
+          <li><strong>Business value:</strong> what improves, and for whom?</li>
+          <li><strong>Data readiness:</strong> can it start with the data you have?</li>
+          <li><strong>Implementation effort:</strong> what integration, skills and change does it require?</li>
+          <li><strong>Control risk:</strong> what happens if the output is wrong?</li>
+          <li><strong>Ownership:</strong> is someone prepared to be accountable for it?</li>
+        </ul>
+        </div>
+
+        <p>Then pilot one use case with measurable decision value. Agree the baseline, the measure and the review date before the pilot begins, along with the conditions under which you would stop. A small, well-controlled pilot teaches more than a broad programme with no clear owner.</p>
+
+        <p>Run it alongside the existing process for long enough to compare the two. Record where people overrode the recommendation and why. Those cases often reveal the business logic that was never written down.</p>
+
+        <div class="takeaway" id="takeaway">
+          <p class="label">The takeaway</p>
+          <p class="big">Do not introduce AI to automate ambiguity. Clarify the decision, data, logic and accountability first.</p>
+        </div>
+
+        <div class="post-cta">
+          <h3>Start with a use case you can defend.</h3>
+          <p>Use a Treasury AI Opportunity Assessment to prioritise use cases and define the controls for a credible pilot.</p>
+          <div class="btns">
+            <a href="/contact" class="primary">Book a confidential 30-minute triage <span>↗</span></a>
+            <a href="/ttr.pdf" class="secondary">Download the Readiness Check</a>
+          </div>
+        </div>
+
+        <div class="post-author">
+          <img src="/mab3.png" alt="Mabbast Merzaai">
+          <div>
+            <strong>Mabbast Merzaai</strong>
+            <span>Founder, Merzaai · Treasury &amp; Finance Transformation</span>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </div>
+
+  <!-- RELATED -->
+  <section class="post-related">
+    <div class="container">
+      <h2>Continue exploring.</h2>
+      <div class="article-grid">
+        <article class="article-card">
+          <a href="/blogs/cash-flow-forecasting-for-decisions" class="card-image">
+            <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy">
+          </a>
+          <div class="card-category">Treasury</div>
+          <h3>Stop Trying to Make Your Cash-Flow Forecast Perfect</h3>
+          <p>A useful forecast shows where, when and why liquidity may change, and what Treasury can do about it.</p>
+          <div class="card-bottom">
+            <span>7 min read</span>
+            <a href="/blogs/cash-flow-forecasting-for-decisions" aria-label="Read article">↗</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <a href="/blogs/treasury-target-operating-model" class="card-image">
+            <img src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy">
+          </a>
+          <div class="card-category">Treasury</div>
+          <h3>A Treasury Target Operating Model Is Not an Organisation Chart</h3>
+          <p>The organisation chart should follow the design of Treasury's purpose, services, ownership and controls.</p>
+          <div class="card-bottom">
+            <span>7 min read</span>
+            <a href="/blogs/treasury-target-operating-model" aria-label="Read article">↗</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <a href="/blogs/connecting-banks-to-a-tms" class="card-image">
+            <img src="https://images.openai.com/static-rsc-4/l6kdWZvIA7BloKIUoIAp0e1K10epFFVMtSy5bDFlE2YiwaoDXF8EN29w7nslONxlFA5PoOaoCRvEQQ3kXBKZvQWe3WA2fQO4Ub3xOTfaF3SQiRRNlvVemc3tVpLCPwIZ-43cS6vP6RywHBJe0yWeIejnIwIFUpvOI59d2LG8GxR0fG6Jw-vCkCHrRkikfIG9?purpose=fullsize" alt="" loading="lazy">
+          </a>
+          <div class="card-category">Treasury</div>
+          <h3>Connecting Banks to a TMS: What You Need to Decide Before You Start</h3>
+          <p>Bank connectivity is a sequence of business, operating and technology decisions, not just technical integrations.</p>
+          <div class="card-bottom">
+            <span>7 min read</span>
+            <a href="/blogs/connecting-banks-to-a-tms" aria-label="Read article">↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <div class="eyebrow">The conversation starts here</div>
+        <h2>Have a challenge worth thinking through?</h2>
+        <p>
+          Every business has its own complexities. Let's explore what
+          clarity could make possible for yours.
+        </p>
+      </div>
+      <a href="/contact" class="light-button">
+        Start a conversation <span>↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="/" aria-label="Merzaai home">
+        <img src="/logo2.png" alt="Merzaai">
+      </a>
+      <p>
+        Bringing clarity to complexity. Helping businesses see
+        connections, make informed decisions and move forward.
+      </p>
+    </div>
+
+    <div class="footer-column">
+      <h4>Explore</h4>
+      <a href="/">Home</a>
+      <a href="/what-we-solve">What We Solve</a>
+      <a href="/the-merzaai-method">The Merzaai Method</a>
+      <a href="/insights">Insights</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Merzaai. All rights reserved.</span>
+    <span>Clarity in every connection.</span>
+  </div>
+</footer>
+
+<script>
+/* HEADER STATE + SCROLL PROGRESS */
+(() => {
+  const header = document.getElementById("header");
+  const bar = document.getElementById("progress");
+  let ticking = false;
+  const update = () => {
+    const y = window.scrollY;
+    header.classList.toggle("scrolled", y > 20);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+  update();
+})();
+
+/* MOBILE NAV */
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+menuToggle.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.textContent = isOpen ? "×" : "☰";
+});
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+
+/* TABLE OF CONTENTS: highlight current section */
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  const links = document.querySelectorAll(".post-toc a");
+  const map = new Map([...links].map(a => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.remove("active"));
+        const a = map.get(e.target.id);
+        if (a) a.classList.add("active");
+      }
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
+
+</body>
+</html>
