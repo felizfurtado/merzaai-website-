@@ -60,18 +60,6 @@
 .dl-msg.err { color: #F0B9A4; }
 .dl-msg:empty + .dl-meta { margin-top: 0; }
 
-
-/* ---------- download: UAE Treasury Review extras ---------- */
-.dl-stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; padding-block: 16px; border-block: 1px solid rgba(246,244,232,.16); max-width: 520px; }
-.dl-stats div { display: grid; gap: 2px; }
-.dl-stats strong { font: 800 26px/1 var(--serif); letter-spacing: -.04em; }
-.dl-stats span { color: rgba(246,244,232,.6); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.dl-points li { align-items: flex-start; line-height: 1.45; }
-.dl-points li::before { margin-top: 1px; }
-.dl-doc small { color: var(--primary); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.dl-doc-bars b.neg { background: linear-gradient(180deg, #B8CAD0, #8DA9B3); }
-.dl-card-review .dl-doc strong { font-size: 22px; line-height: 1.05; margin: 8px 0 2px; }
-
 @media (max-width: 540px) {
   .dl-form { flex-direction: column; align-items: stretch; padding: 8px; border-radius: 22px; }
   .dl-form input { padding: 14px 14px; }
@@ -700,7 +688,7 @@
   </section>
 
   <!-- DOWNLOAD: READINESS PDF -->
-<section class="download" id="dl-readiness" style="padding-block: clamp(48px, 5vw, 80px);">
+<section class="download" id="download" style="padding-block: clamp(48px, 5vw, 80px);">
   <div class="container">
     <div class="dl-card reveal">
 
@@ -719,7 +707,6 @@
         </ul>
 
         <form class="dl-form" action="https://api.merzaai.com/get-guide" method="post">
-  <input type="hidden" name="guide" value="readiness">
   <input type="email" name="email" placeholder="Enter your email" aria-label="Your email" required>
   <button type="submit">
     Download the PDF
@@ -728,8 +715,9 @@
     </span>
   </button>
 </form>
-<small class="dl-msg" id="dlMsg-readiness" role="status"></small>
+<small class="dl-msg" id="dlMsg" role="status"></small>
 <small class="dl-meta">PDF · Instant download</small>
+<small class="dl-msg" id="dlMsg"></small>
       </div>
 
       <div class="dl-visual" aria-hidden="true">
@@ -743,73 +731,6 @@
           <i></i><i></i><i class="short"></i>
           <div class="dl-doc-bars">
             <b style="--h:45%"></b><b style="--h:70%"></b><b style="--h:55%"></b><b style="--h:85%"></b>
-          </div>
-          <div class="dl-doc-foot">PDF</div>
-        </div>
-        <div class="dl-badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-  <!-- DOWNLOAD: THE UAE TREASURY REVIEW 2027 -->
-<section class="download" id="dl-uae-treasury-review" style="padding-block: 0 clamp(48px, 5vw, 80px);">
-  <div class="container">
-    <div class="dl-card dl-card-review reveal">
-
-      <div class="dl-copy">
-        <div class="eyebrow">Economic intelligence · December 2026</div>
-        <h2>The UAE Treasury <em>Review 2027.</em></h2>
-        <p>
-          The state of the UAE economy as we enter 2027, and what economic
-          conditions, financial markets and banking developments mean for
-          corporate treasury. Published by Merzaai Advisory, drawing on the
-          Central Bank of the UAE, the IMF, FCSC and other official sources.
-        </p>
-
-        <div class="dl-stats" aria-label="Report at a glance">
-          <div><strong>20</strong><span>Pages</span></div>
-          <div><strong>7</strong><span>Exhibits</span></div>
-          <div><strong>5</strong><span>Signals</span></div>
-          <div><strong>7</strong><span>Questions</span></div>
-        </div>
-
-        <ul class="dl-points">
-          <li>Five signals: uneven growth, funding costs, bank vs corporate liquidity, the dollar peg and operational readiness</li>
-          <li>Worked examples on interest-rate, currency and 90-day liquidity stress</li>
-          <li>Three published 2027 outlooks, and the treasury question each one tests</li>
-          <li>Seven questions to take into your next treasury meeting</li>
-        </ul>
-
-        <form class="dl-form" action="https://api.merzaai.com/get-guide" method="post">
-          <input type="hidden" name="guide" value="uae-treasury-review">
-          <input type="email" name="email" placeholder="Enter your email" aria-label="Your email" required>
-          <button type="submit">
-            Download the report
-            <span aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-            </span>
-          </button>
-        </form>
-        <small class="dl-msg" id="dlMsg-uae-treasury-review" role="status"></small>
-        <small class="dl-meta">PDF · 20 pages · Instant download</small>
-      </div>
-
-      <div class="dl-visual" aria-hidden="true">
-        <div class="dl-doc dl-doc-back"></div>
-        <div class="dl-doc">
-          <div class="dl-doc-top">
-            <span>Merzaai</span>
-            <span>Dec 2026</span>
-          </div>
-          <strong>The UAE Treasury Review 2027</strong>
-          <small>Economic Intelligence</small>
-          <i></i><i></i><i class="short"></i>
-          <div class="dl-doc-bars">
-            <b style="--h:70%"></b><b class="neg" style="--h:28%"></b><b style="--h:46%"></b><b style="--h:88%"></b>
           </div>
           <div class="dl-doc-foot">PDF</div>
         </div>
@@ -984,20 +905,16 @@
   items.forEach(el=>io.observe(el));
 })();
 
-const dlParams = new URLSearchParams(location.search);
-document.querySelectorAll(".dl-form").forEach(form => {
-  const guide = form.querySelector('input[name="guide"]').value;
-  const m = document.getElementById("dlMsg-" + guide);
-  if (!m) return;
-  form.addEventListener("submit", () => {
-    m.textContent = "✓ Thanks! Your download is starting.";
-    m.className = "dl-msg ok";
-  });
-  if (dlParams.get("sent") === "error" && (dlParams.get("guide") || "readiness") === guide) {
-    m.textContent = "Please enter a valid email.";
-    m.className = "dl-msg err";
-  }
+const form = document.querySelector(".dl-form");
+const m = document.getElementById("dlMsg");
+form.addEventListener("submit", () => {
+  m.textContent = "✓ Thanks! Your download is starting.";
+  m.className = "dl-msg ok";
 });
+if (new URLSearchParams(location.search).get("sent") === "error") {
+  m.textContent = "Please enter a valid email.";
+  m.className = "dl-msg err";
+}
 </script>
 
 </body>
